@@ -5,5 +5,5 @@ github:
   client-id:  ${GITHUB_CLIENT_ID}
   client-secret: ${GITHUB_CLIENT_SECRET}
   redirect-uri: https://gh.consulo.app/auth/github/callback
-  scope: repo,read:user
+  scope: repo,gist,read:org,workflow,read:user,user:email
   state-secret: ${STATE_SECRET}
