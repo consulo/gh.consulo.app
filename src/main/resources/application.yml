@@ -1,0 +1,9 @@
+server:
+  port: 8080
+
+github:
+  client-id:  ${GITHUB_CLIENT_ID}
+  client-secret: ${GITHUB_CLIENT_SECRET}
+  redirect-uri: https://gh.consulo.app/auth/github/callback
+  scope: repo,read:user
+  state-secret: ${STATE_SECRET}

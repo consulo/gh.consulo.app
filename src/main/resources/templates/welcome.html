@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulo &mdash; GitHub Authorization</title>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #f6f8fa;
+            --card-bg: #ffffff;
+            --card-border: #d0d7de;
+            --text: #1f2328;
+            --text-secondary: #656d76;
+            --text-muted: #8b949e;
+            --step-bg: #1f6feb;
+            --btn-bg: #238636;
+            --btn-hover: #2ea043;
+            --btn-border: rgba(31, 35, 40, 0.15);
+            --btn-disabled-bg: #eaeef2;
+            --btn-disabled-color: #8b949e;
+            --btn-disabled-border: #d0d7de;
+            --notice-bg: #f6f8fa;
+            --notice-border: #d0d7de;
+            --github-icon: #24292f;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0d1117;
+                --card-bg: #161b22;
+                --card-border: #30363d;
+                --text: #f0f6fc;
+                --text-secondary: #8b949e;
+                --text-muted: #484f58;
+                --btn-border: rgba(240, 246, 252, 0.1);
+                --btn-disabled-bg: #21262d;
+                --btn-disabled-color: #484f58;
+                --btn-disabled-border: #30363d;
+                --notice-bg: #1c2128;
+                --notice-border: #30363d;
+                --github-icon: #ffffff;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+            color: var(--text-secondary);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 48px 40px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .logo {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 24px;
+        }
+
+        .logo svg {
+            width: 64px;
+            height: 64px;
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 32px;
+        }
+
+        .github-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+            background: var(--btn-bg);
+            border: 1px solid var(--btn-border);
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .github-btn:hover {
+            background: var(--btn-hover);
+        }
+
+        .github-btn:active {
+            background: var(--btn-bg);
+        }
+
+        .github-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .github-btn.disabled {
+            background: var(--btn-disabled-bg);
+            color: var(--btn-disabled-color);
+            border-color: var(--btn-disabled-border);
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .info {
+            margin-top: 24px;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .steps {
+            text-align: left;
+            margin-bottom: 28px;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .step:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-num {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--step-bg);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-text {
+            font-size: 13px;
+            line-height: 24px;
+        }
+
+        .no-callback {
+            margin-top: 16px;
+            padding: 16px;
+            background: var(--notice-bg);
+            border: 1px solid var(--notice-border);
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="logo">
+            <img src="/icon.svg" alt="Consulo" width="64" height="64">
+        </div>
+        <h1>Connect GitHub to Consulo</h1>
+        <p class="subtitle">Authorize your GitHub account to use it within the Consulo IDE.</p>
+
+        <div class="steps">
+            <div class="step">
+                <span class="step-num">1</span>
+                <span class="step-text">Click the button below to sign in with GitHub</span>
+            </div>
+            <div class="step">
+                <span class="step-num">2</span>
+                <span class="step-text">Authorize Consulo to access your account</span>
+            </div>
+            <div class="step">
+                <span class="step-num">3</span>
+                <span class="step-text">You'll be redirected back to the IDE automatically</span>
+            </div>
+        </div>
+
+        <a th:href="${authUrl}" th:classappend="${authUrl} ? '' : 'disabled'" class="github-btn">
+            <svg viewBox="0 0 16 16">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
+                    0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13
+                    -.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87
+                    2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+                    0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18
+                    1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16
+                    1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65
+                    3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013
+                    8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+            </svg>
+            Sign in with GitHub
+        </a>
+
+        <div class="no-callback" th:unless="${authUrl}">
+            This page should be opened from the Consulo IDE. Please initiate GitHub authorization from within the IDE.
+        </div>
+
+        <div class="info">
+            Consulo will request access to your repositories and profile information.
+            You can revoke access at any time from your GitHub settings.
+        </div>
+    </div>
+</body>
+</html>

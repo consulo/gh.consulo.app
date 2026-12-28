@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authorization Successful</title>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #f6f8fa;
+            --card-bg: #ffffff;
+            --card-border: #d0d7de;
+            --text: #1f2328;
+            --text-secondary: #656d76;
+            --icon-bg: rgba(35, 134, 54, 0.1);
+            --icon-color: #1a7f37;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0d1117;
+                --card-bg: #161b22;
+                --card-border: #30363d;
+                --text: #f0f6fc;
+                --text-secondary: #8b949e;
+                --icon-bg: rgba(35, 134, 54, 0.15);
+                --icon-color: #3fb950;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+            color: var(--text-secondary);
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 48px 40px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+        }
+        .icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 20px;
+            background: var(--icon-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .icon svg { width: 28px; height: 28px; fill: var(--icon-color); }
+        h1 { font-size: 20px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+        p { font-size: 14px; line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon">
+            <svg viewBox="0 0 16 16">
+                <path d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22
+                    9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/>
+            </svg>
+        </div>
+        <h1>Authorization Successful</h1>
+        <p>GitHub account has been connected to Consulo. You can close this tab and return to the IDE.</p>
+    </div>
+</body>
+</html>
